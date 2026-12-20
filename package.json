@@ -1,0 +1,49 @@
+{
+  "name": "mayaallan-mcp",
+  "version": "1.0.0",
+  "description": "Stdio bridge to Maya Allan's public educational MCP server for psilocybin integration and reflection resources on mayaallan.com.",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "psilocybin-integration",
+    "psychedelic-integration",
+    "educational-guide",
+    "maya-allan",
+    "psilocybin",
+    "reflection",
+    "stdio-bridge"
+  ],
+  "homepage": "https://www.mayaallan.com/connector",
+  "author": {
+    "name": "Maya Allan",
+    "url": "https://www.mayaallan.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mallan67/mayaallan-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mallan67/mayaallan-mcp/issues"
+  },
+  "type": "module",
+  "bin": {
+    "mayaallan-mcp": "bin/mayaallan-mcp.mjs"
+  },
+  "files": [
+    "bin/",
+    "server.json",
+    "glama.json",
+    "README.md",
+    "CUSTOM-GPT-SETUP.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "mcpName": "io.github.mallan67/mayaallan-mcp",
+  "publishConfig": {
+    "access": "public"
+  }
+}

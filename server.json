@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.mallan67/mayaallan-mcp",
+  "title": "Maya Allan Educational Guide",
+  "description": "Read-only educational index of Maya Allan public psilocybin integration and reflection resources.",
+  "version": "1.0.0",
+  "websiteUrl": "https://www.mayaallan.com/connector",
+  "repository": {
+    "url": "https://github.com/mallan67/mayaallan-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "mayaallan-mcp",
+      "version": "1.0.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.mayaallan.com/mcp"
+    }
+  ]
+}
