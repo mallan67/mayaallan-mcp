@@ -1,6 +1,6 @@
 # mayaallan-mcp
 
-A tiny stdio bridge to **Maya Allan's public educational MCP server**, which is already live at [mayaallan.com](https://www.mayaallan.com). It lets stdio-only MCP clients (Claude Desktop, Cursor, and others) use the server through `npx mayaallan-mcp`. Clients that support remote Streamable HTTP can connect directly and do not need this package.
+A tiny stdio bridge to **Maya Allan's public educational MCP server**, which is already live at [mayaallan.com](https://www.mayaallan.com). Clients that support remote Streamable HTTP can connect directly and do not need this package. The stdio bridge can be run directly from this public source repository.
 
 The server is a read-only, educational index of published material by Maya Allan, author of [*Psilocybin Integration Guide: 40 Real Scenarios for Navigating What You See, Feel & Experience*](https://www.mayaallan.com/books/psilocybin-integration-guide). It needs no account, API key, or sign-in, and it cannot change anything on the site.
 
@@ -15,7 +15,18 @@ The server is a read-only, educational index of published material by Maya Allan
 | Claude and other assistants | `https://www.mayaallan.com/mcp` | Streamable HTTP |
 | ChatGPT connector | `https://www.mayaallan.com/mcp/chatgpt` | Streamable HTTP |
 
-## Install in a stdio MCP client
+## Use the stdio bridge from source
+
+The npm package is prepared but not published. Do not use `npx mayaallan-mcp` until a package version is verified on npm. The remote-only registry manifest names the existing endpoint and does not advertise an unavailable installation.
+
+Clone the public repository using Git, then run the zero-dependency bridge with Node.js 18 or later:
+
+```bash
+git clone https://github.com/mallan67/mayaallan-mcp.git
+node mayaallan-mcp/bin/mayaallan-mcp.mjs --version
+```
+
+Use the absolute path to the cloned bridge in your client configuration.
 
 ### Claude Desktop
 
@@ -25,8 +36,8 @@ Add this to `claude_desktop_config.json` (Settings → Developer → Edit Config
 {
   "mcpServers": {
     "mayaallan": {
-      "command": "npx",
-      "args": ["-y", "mayaallan-mcp"]
+      "command": "node",
+      "args": ["/absolute/path/to/mayaallan-mcp/bin/mayaallan-mcp.mjs"]
     }
   }
 }
@@ -42,8 +53,8 @@ Add this to `~/.cursor/mcp.json` (or the project's `.cursor/mcp.json`):
 {
   "mcpServers": {
     "mayaallan": {
-      "command": "npx",
-      "args": ["-y", "mayaallan-mcp"]
+      "command": "node",
+      "args": ["/absolute/path/to/mayaallan-mcp/bin/mayaallan-mcp.mjs"]
     }
   }
 }
@@ -80,7 +91,7 @@ No authentication is required.
 ### Any other stdio client
 
 ```bash
-npx -y mayaallan-mcp
+node /absolute/path/to/mayaallan-mcp/bin/mayaallan-mcp.mjs
 ```
 
 Set `MAYAALLAN_MCP_URL` to point the bridge at a different endpoint (for example `https://www.mayaallan.com/mcp/chatgpt`).
