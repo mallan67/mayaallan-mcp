@@ -17,7 +17,7 @@ The server is a read-only, educational index of published material by Maya Allan
 
 ## Use the stdio bridge from source
 
-The npm package is prepared but not published. Do not use `npx mayaallan-mcp` until a package version is verified on npm. The remote-only registry manifest names the existing endpoint and does not advertise an unavailable installation.
+The npm package is prepared but not published. Do not use `npx mayaallan-mcp` until a package version is verified on npm. The remote-only server is published as [io.github.mallan67/mayaallan-mcp v1.0.0 in the official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.mallan67%2Fmayaallan-mcp). It points directly to the live endpoint; no npm installation is required.
 
 Clone the public repository using Git, then run the zero-dependency bridge with Node.js 18 or later:
 
