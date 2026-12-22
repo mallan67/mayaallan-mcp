@@ -1,0 +1,42 @@
+name: Publish public MCP manifest
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: registry-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.actor == 'mallan67' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Validate exact remote public manifest
+        run: |
+          set -euo pipefail
+          jq -e '.name == "io.github.mallan67/mayaallan-mcp" and .version == "1.0.0" and .remotes == [{"type":"streamable-http","url":"https://www.mayaallan.com/mcp"}] and (has("packages")|not)' server.json
+          curl --fail-with-body --silent --show-error --max-time 30 -H 'Content-Type: application/json' --data-binary @server.json https://registry.modelcontextprotocol.io/v0.1/validate | jq -e '.valid == true and (.issues|length == 0)'
+      - name: Download pinned official publisher
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error --max-time 60 https://github.com/modelcontextprotocol/registry/releases/download/v1.8.41/mcp-publisher_linux_amd64.tar.gz -o "$RUNNER_TEMP/mcp-publisher.tar.gz"
+          echo "19c312e8ca959461cdcd66dd64439a0cbfba0ba0ad546faf9ab2b69d66955821  $RUNNER_TEMP/mcp-publisher.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/mcp-publisher.tar.gz" -C "$RUNNER_TEMP" mcp-publisher
+      - name: Publish using GitHub OIDC
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/mcp-publisher" login github-oidc
+          "$RUNNER_TEMP/mcp-publisher" publish server.json
+      - name: Verify public listing
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3 4 5; do
+            if curl --fail --silent --show-error --max-time 15 'https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.mallan67%2Fmayaallan-mcp' | jq -e '.servers | any(.server.name == "io.github.mallan67/mayaallan-mcp" and .server.version == "1.0.0" and .server.remotes[0].url == "https://www.mayaallan.com/mcp")'; then exit 0; fi
+            sleep 5
+          done
+          exit 1
