@@ -1,12 +1,12 @@
 # mayaallan-mcp
 
-A tiny stdio bridge to **Maya Allan's public educational MCP server**, which is already live at [mayaallan.com](https://www.mayaallan.com). Clients that support remote Streamable HTTP can connect directly and do not need this package. The stdio bridge can be run directly from this public source repository.
+A tiny stdio bridge to **Maya Allan's public educational MCP server**, which is already live at [mayaallan.com](https://www.mayaallan.com/?utm_source=github&utm_medium=referral&utm_campaign=public-mcp&utm_content=author-intro). Clients that support remote Streamable HTTP can connect directly and do not need this package. The stdio bridge can be run directly from this public source repository.
 
-The server is a read-only, educational index of published material by Maya Allan, author of [*Psilocybin Integration Guide: 40 Real Scenarios for Navigating What You See, Feel & Experience*](https://www.mayaallan.com/books/psilocybin-integration-guide). It needs no account, API key, or sign-in, and it cannot change anything on the site.
+The server is a read-only, educational index of published material by Maya Allan, author of [*Psilocybin Integration Guide: 40 Real Scenarios for Navigating What You See, Feel & Experience*](https://www.mayaallan.com/books/psilocybin-integration-guide?utm_source=github&utm_medium=referral&utm_campaign=public-mcp&utm_content=book-intro). It needs no account, API key, or sign-in, and it cannot change anything on the site.
 
-- Connector docs: <https://www.mayaallan.com/connector>
-- Book: <https://www.mayaallan.com/books/psilocybin-integration-guide>
-- Author: <https://www.mayaallan.com>
+- [Connector docs](https://www.mayaallan.com/connector?utm_source=github&utm_medium=referral&utm_campaign=public-mcp&utm_content=connector-link)
+- [Book description and direct ebook purchase](https://www.mayaallan.com/books/psilocybin-integration-guide?utm_source=github&utm_medium=referral&utm_campaign=public-mcp&utm_content=book-link)
+- [Author website](https://www.mayaallan.com/?utm_source=github&utm_medium=referral&utm_campaign=public-mcp&utm_content=author-link)
 
 ## Remote endpoints (no install)
 
