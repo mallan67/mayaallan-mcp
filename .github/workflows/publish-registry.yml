@@ -19,7 +19,7 @@ jobs:
       - name: Validate exact remote public manifest
         run: |
           set -euo pipefail
-          jq -e '.name == "io.github.mallan67/mayaallan-mcp" and .version == "1.0.0" and .remotes == [{"type":"streamable-http","url":"https://www.mayaallan.com/mcp"}] and (has("packages")|not)' server.json
+          jq -e '.name == "io.github.mallan67/mayaallan-mcp" and .version == "1.0.1" and .remotes == [{"type":"streamable-http","url":"https://www.mayaallan.com/mcp"}] and (has("packages")|not)' server.json
           curl --fail-with-body --silent --show-error --max-time 30 -H 'Content-Type: application/json' --data-binary @server.json https://registry.modelcontextprotocol.io/v0.1/validate | jq -e '.valid == true and (.issues|length == 0)'
       - name: Download pinned official publisher
         run: |
@@ -36,7 +36,7 @@ jobs:
         run: |
           set -euo pipefail
           for attempt in 1 2 3 4 5; do
-            if curl --fail --silent --show-error --max-time 15 'https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.mallan67%2Fmayaallan-mcp' | jq -e '.servers | any(.server.name == "io.github.mallan67/mayaallan-mcp" and .server.version == "1.0.0" and .server.remotes[0].url == "https://www.mayaallan.com/mcp")'; then exit 0; fi
+            if curl --fail --silent --show-error --max-time 15 'https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.mallan67%2Fmayaallan-mcp' | jq -e --slurpfile manifest server.json '.servers | any(.server.name == $manifest[0].name and .server.version == $manifest[0].version and .server.title == $manifest[0].title and .server.description == $manifest[0].description and .server.remotes == $manifest[0].remotes and .server._meta["io.modelcontextprotocol.registry/publisher-provided"] == $manifest[0]._meta["io.modelcontextprotocol.registry/publisher-provided"] and ._meta["io.modelcontextprotocol.registry/official"].isLatest == true)'; then exit 0; fi
             sleep 5
           done
           exit 1
