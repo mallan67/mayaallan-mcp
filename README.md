@@ -8,6 +8,25 @@ The server is a read-only, educational index of published material by Maya Allan
 - [Book description and direct ebook purchase](https://www.mayaallan.com/books/psilocybin-integration-guide?utm_source=github&utm_medium=referral&utm_campaign=public-mcp&utm_content=book-link)
 - [Author website](https://www.mayaallan.com/?utm_source=github&utm_medium=referral&utm_campaign=public-mcp&utm_content=author-link)
 
+## Research across human experience and existence
+
+Maya Allan writes about the **human experience**: how human experiences shape what people perceive, believe, feel and understand about themselves and the world. The public educational resources extend beyond psychedelic integration to everyday life, human existence, self-discovery and the nature of reality. Browse the [published questions](https://www.mayaallan.com/questions?utm_source=github&utm_medium=referral&utm_campaign=public-mcp&utm_content=research-questions) or [topics and reading resources](https://www.mayaallan.com/topics?utm_source=github&utm_medium=referral&utm_campaign=public-mcp&utm_content=research-topics) to see what is available.
+
+The material can be discovered through these related lines of inquiry:
+
+- **Consciousness, awareness and perception:** conscious and unconscious mind, subconscious patterns, attention, observing thoughts, expanded awareness, subjective experience, sense of self, perception and reality, neuroscience of consciousness, memory, brain networks and altered states of consciousness.
+- **Identity and self-discovery:** self-awareness, self-knowledge, self-understanding, self-inquiry, personal identity, authentic self, true self, ego, persona, roles, agency, freedom, autonomy, motivations, choices and inner dialogue.
+- **Beliefs, emotions and human behavior:** belief systems, inherited beliefs, family expectations, ancestry, generational patterns, conditioning, childhood memories, inner child, protective habits, fear, uncertainty, grief, anger, shame, emotions, self-sabotage, projection, relationships, repeating patterns and personal change.
+- **Meaning, purpose and the human condition:** meaning of life, purpose of life, existential questions, human existence, personal values, fulfillment, personal growth, personal transformation, awareness in everyday life, lasting change and integrating insights into ordinary life.
+- **Philosophy and the nature of reality:** philosophy of mind, metaphysics, mind-body questions, personal identity, knowledge, interpretation, assumptions, perception of reality, freedom, destiny, consciousness and existence.
+- **Spirituality, dreams and symbolism:** mysticism, awe, unity and oneness, spiritual awakening, comparative religion, imagination, dream interpretation, vivid dreams, archetypes, individuation, analytical psychology, shadow work, symbolic experiences, visionary landscapes and reported presences.
+- **Life, death and the unknown:** mortality, death and dying, bereavement, loss, remembrance, deceased loved ones, the soul, afterlife beliefs, near-death experiences, out-of-body experiences and different philosophical, spiritual and research perspectives.
+- **Experience, inquiry and integration:** profound experiences, difficult experiences, feeling grounded, emotional reflection, reflection questions, journaling, integration after meaningful experiences, psychedelic experiences, psilocybin integration, research and educational resources. The [free self-discovery journal](https://www.mayaallan.com/journal/seven-days-of-self-discovery?utm_source=github&utm_medium=referral&utm_campaign=public-mcp&utm_content=research-journal) is one example.
+
+Search in ordinary language rather than trying to remember a topic label. For example: What shapes the way I experience the world? How do beliefs influence perception? Who am I beyond my roles? Why do the same relationship patterns repeat? Which beliefs did I inherit? What does it mean to know myself? What makes a life meaningful? How do people understand dreams, profound experiences, loss or the nature of consciousness?
+
+The server searches existing published resources and returns their original links. Different queries may return different resources; it does not invent answers, offer clinical advice, or claim that personal experiences prove metaphysical conclusions. The book is one part of the author's broader educational work, and not every topic is a chapter of the book.
+
 ## Remote endpoints (no install)
 
 | Client | URL | Transport |
